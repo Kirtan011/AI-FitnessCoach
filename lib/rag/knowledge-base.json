@@ -1,0 +1,42 @@
+[
+  {
+    "topic": "Progressive Overload",
+    "content": "Progressive overload is the gradual increase of stress placed upon the body during exercise training. This can be achieved by increasing weight, sets, reps, or decreasing rest time. For hypertrophy, aim for 3-4 sets of 8-12 reps. If a user rates a workout as 'Easy', increase the weight by 5% or add 1-2 reps per set in the next session."
+  },
+  {
+    "topic": "Safe Push-Up Form",
+    "content": "A proper push-up requires a straight body line from head to heels. Hands should be shoulder-width apart, and elbows should tuck in at a 45-degree angle to protect the shoulders. If a user has shoulder pain, suggest substituting with Wall Push-Ups or Incline Push-Ups."
+  },
+  {
+    "topic": "Knee Pain and Squats",
+    "content": "If a user experiences knee pain during squats, they should check their form to ensure knees are tracking over their toes and not collapsing inwards. They can substitute deep squats with Box Squats, Glute Bridges, or Bulgarian Split Squats to reduce knee shear forces."
+  },
+  {
+    "topic": "Nutrition: Protein Intake",
+    "content": "For muscle building, aim for 1.6 to 2.2 grams of protein per kilogram of body weight per day. Good sources include chicken breast (31g per 100g), tofu (16g per 100g), and lentils (9g per 100g cooked)."
+  },
+  {
+    "topic": "Beginner Core Training",
+    "content": "For beginners, avoid heavy spinal flexion exercises like sit-ups. Instead, focus on anti-extension and stabilization exercises like Planks, Dead Bugs, and Bird-Dogs. Planks should be held for 30-45 seconds with a braced core and neutral spine."
+  },
+  {
+    "topic": "Lower Back Pain and Deadlifts",
+    "content": "Lower back pain during deadlifts often results from spinal flexion (rounding the back). Ensure the user maintains a neutral spine and engages their lats and core before lifting. If pain persists, substitute conventional deadlifts with Romanian Deadlifts (RDLs), Trap Bar Deadlifts, or Back Extensions to reduce lower back strain."
+  },
+  {
+    "topic": "Warm-up Guidelines",
+    "content": "A proper warm-up should last 5-10 minutes and consist of dynamic stretching and light cardiovascular activity to increase blood flow and core temperature. Example movements include arm circles, leg swings, bodyweight squats, and walking lunges. Avoid static stretching before lifting heavy weights, as it can temporarily decrease muscle power."
+  },
+  {
+    "topic": "Cardiovascular Training (HIIT vs. LISS)",
+    "content": "HIIT (High-Intensity Interval Training) is time-efficient and burns calories quickly, but requires longer recovery. Example: 30 seconds sprint, 60 seconds walk for 15 minutes. LISS (Low-Intensity Steady State) like brisk walking or cycling is easier on the joints and can be done more frequently. Combine both based on the user's fitness level and joint health."
+  },
+  {
+    "topic": "Active Recovery and Rest Days",
+    "content": "Rest days are crucial for muscle repair and central nervous system recovery. Active recovery, such as light walking, yoga, or stretching, promotes blood flow without adding stress. Recommend at least 1-2 full rest or active recovery days per week, especially for beginners."
+  },
+  {
+    "topic": "Hydration and Electrolytes",
+    "content": "Proper hydration is essential for performance and recovery. Advise drinking at least 2.5 to 3 liters of water per day, and more on training days. For workouts lasting over 60 minutes or intense sweating, suggest adding electrolytes (sodium, potassium, magnesium) to prevent cramping and fatigue."
+  }
+]
