@@ -1,4 +1,5 @@
 import type { UserProfile } from "@/lib/types"
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai"
 
 export function buildFitnessPlanPrompt(profile: UserProfile, exerciseCount: number, pastWorkouts: string = ""): string {
   const eq = profile.equipment?.length ? `Equipment available: ${profile.equipment.join(", ")}.` : (profile.workoutLocation === "gym" ? "Assume fully equipped gym." : "Bodyweight only.");
@@ -55,34 +56,27 @@ Return ONLY this exact JSON structure (no markdown):
 Output ONLY valid JSON.`;
 }
 
-export async function generateWithGroq(prompt: string): Promise<string> {
-  const apiKey = process.env.GROQ_API_KEY
-  if (!apiKey) throw new Error("Missing GROQ_API_KEY")
+export async function generateWithGemini(prompt: string): Promise<string> {
+  const apiKey = process.env.GOOGLE_API_KEY
+  if (!apiKey) throw new Error("Missing GOOGLE_API_KEY")
 
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
-      messages: [{ role: "user", content: prompt }],
-      response_format: { type: "json_object" },
-      max_tokens: 4000,
-      temperature: 0.2,
-    }),
-  })
+  const llm = new ChatGoogleGenerativeAI({
+    model: "gemini-3.5-flash",
+    temperature: 0.2,
+    maxOutputTokens: 4000,
+  });
 
-  if (!response.ok) {
-    throw new Error(`Groq failed: ${response.status}`)
+  const response = await llm.invoke(prompt);
+  let text = response.content as string;
+  
+  // Clean up markdown block if present
+  if (text.startsWith("```json")) {
+    text = text.replace(/```json\n?/, "").replace(/```$/, "");
+  } else if (text.startsWith("```")) {
+    text = text.replace(/```\n?/, "").replace(/```$/, "");
   }
-
-  const data = await response.json()
-  const text = data?.choices?.[0]?.message?.content
-  if (!text) throw new Error("Groq returned no text")
-
-  return text
+  
+  return text;
 }
 
 export async function generateWithPollinations(prompt: string): Promise<string> {

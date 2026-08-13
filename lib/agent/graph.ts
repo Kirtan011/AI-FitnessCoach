@@ -1,5 +1,5 @@
 import { StateGraph, START, END, Annotation } from "@langchain/langgraph";
-import { ChatGroq } from "@langchain/groq";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { retrieveContext } from "../rag/vector-store";
 import type { UserProfile } from "@/lib/types";
 import { StringOutputParser } from "@langchain/core/output_parsers";
@@ -39,14 +39,14 @@ async function retrieveKnowledge(state: typeof AgentState.State) {
 async function generatePlan(state: typeof AgentState.State) {
   const { profile, exerciseCount, pastWorkouts, retrievedContext } = state;
 
-  console.log("[Agent] Generating plan with Groq...");
+  console.log("[Agent] Generating plan with Google Gemini...");
   
   // Initialize the LLM
-  // Ensure GROQ_API_KEY is in your .env
-  const llm = new ChatGroq({
-    modelName: "llama-3.3-70b-versatile",
+  // Ensure GOOGLE_API_KEY is in your .env
+  const llm = new ChatGoogleGenerativeAI({
+    model: "gemini-3.5-flash",
     temperature: 0.2,
-    maxTokens: 4000,
+    maxOutputTokens: 4000,
   });
 
   const eq = profile.equipment?.length ? `Equipment available: ${profile.equipment.join(", ")}.` : (profile.workoutLocation === "gym" ? "Assume fully equipped gym." : "Bodyweight only.");
