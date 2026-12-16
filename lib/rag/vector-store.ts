@@ -15,7 +15,7 @@ export async function getVectorStore(): Promise<MemoryVectorStore> {
   // Make sure GOOGLE_API_KEY (or whatever provider you use) is set in .env
   const embeddings = new GoogleGenerativeAIEmbeddings({
     apiKey: process.env.GOOGLE_API_KEY || "dummy-key", // Fallback for local testing if needed
-    modelName: "text-embedding-004", // Standard Gemini embedding model
+    modelName: "gemini-embedding-001", // Standard Gemini embedding model
   });
 
   const docs = knowledgeBase.map(

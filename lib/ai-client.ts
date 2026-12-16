@@ -61,9 +61,9 @@ export async function generateWithGemini(prompt: string): Promise<string> {
   if (!apiKey) throw new Error("Missing GOOGLE_API_KEY")
 
   const llm = new ChatGoogleGenerativeAI({
-    model: "gemini-3.5-flash",
+    model: "gemini-3.5-flash-lite",
     temperature: 0.2,
-    maxOutputTokens: 4000,
+    maxOutputTokens: 8192,
   });
 
   const response = await llm.invoke(prompt);
@@ -80,8 +80,13 @@ export async function generateWithGemini(prompt: string): Promise<string> {
 }
 
 export async function generateWithPollinations(prompt: string): Promise<string> {
-  const response = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt), {
-    method: "GET",
+  const response = await fetch("https://text.pollinations.ai/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      messages: [{ role: "user", content: prompt }],
+      model: "openai",
+    }),
   })
 
   if (!response.ok) {
