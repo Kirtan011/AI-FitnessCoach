@@ -71,6 +71,9 @@ export function MealModal({ meal, mealType, isOpen, onClose, onSwapMeal }: MealM
               alt={meal.name}
               className="w-full h-full object-cover transition-opacity duration-300"
               loading="lazy"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
             />
           </div>
 

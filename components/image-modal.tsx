@@ -101,7 +101,10 @@ export function ImageModal({
                   isLoading ? "opacity-0" : "opacity-100"
                 }`}
                 onLoad={() => setIsLoading(false)}
-                onError={() => setIsLoading(false)}
+                onError={() => {
+                  setIsLoading(false);
+                  setImageUrl("/placeholder.svg");
+                }}
               />
             )}
           </div>
