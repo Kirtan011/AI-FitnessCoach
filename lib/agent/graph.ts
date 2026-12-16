@@ -44,9 +44,9 @@ async function generatePlan(state: typeof AgentState.State) {
   // Initialize the LLM
   // Ensure GOOGLE_API_KEY is in your .env
   const llm = new ChatGoogleGenerativeAI({
-    model: "gemini-3.5-flash",
+    model: "gemini-3.5-flash-lite",
     temperature: 0.2,
-    maxOutputTokens: 4000,
+    maxOutputTokens: 8192,
   });
 
   const eq = profile.equipment?.length ? `Equipment available: ${profile.equipment.join(", ")}.` : (profile.workoutLocation === "gym" ? "Assume fully equipped gym." : "Bodyweight only.");

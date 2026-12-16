@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { fitnessAgent } from "@/lib/agent/graph";
+import { fixAndParseJSON } from "@/lib/json-fixer";
 import type { UserProfile } from "@/lib/types";
 
 export async function POST(req: Request) {
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
     // 2. The LLM output is a JSON string. Parse it to return as an actual JSON object.
     let parsedPlan;
     try {
-      parsedPlan = JSON.parse(finalState.finalPlanJson);
+      parsedPlan = fixAndParseJSON(finalState.finalPlanJson);
     } catch (parseError) {
       console.warn("Could not parse LLM output as strict JSON. Returning raw string.");
       // In a production app, you might loop the graph back to a 'Critique' node to fix formatting!
