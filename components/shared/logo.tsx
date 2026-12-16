@@ -17,9 +17,15 @@ const sizes = {
   lg: { box: "size-9", icon: "size-5", text: "text-2xl" },
 } as const;
 
+const logoSizes = {
+  sm: "h-16 -my-2",
+  md: "h-24 -my-4",
+  lg: "h-32 -my-4",
+} as const;
+
 /** FitFlow brand lockup */
 export function Logo({ className, iconOnly = false, href, size = "md" }: LogoProps) {
-  const isSmall = size === "sm";
+  const sizeClass = logoSizes[size];
   
   // Use logo2 when iconOnly is true, full logo otherwise
   const lightLogoSrc = iconOnly ? "/logo2_light.png" : "/logo_light.png";
@@ -31,12 +37,12 @@ export function Logo({ className, iconOnly = false, href, size = "md" }: LogoPro
       <img 
         src={lightLogoSrc} 
         alt="FitFlow Logo" 
-        className={cn("object-contain dark:hidden w-auto", isSmall ? "max-h-8" : "max-h-10")} 
+        className={cn("object-contain dark:hidden w-auto", sizeClass)} 
       />
       <img 
         src={darkLogoSrc} 
         alt="FitFlow Logo" 
-        className={cn("object-contain hidden dark:block w-auto", isSmall ? "max-h-8" : "max-h-10")} 
+        className={cn("object-contain hidden dark:block w-auto", sizeClass)} 
       />
     </span>
   );
